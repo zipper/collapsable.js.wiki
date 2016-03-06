@@ -36,20 +36,37 @@ $('.collapsable-slide').collapsable({
 });
 ```
 
-Option `grouped`
+## Accordion
 ```javascript
 $('.collapsable-grouped').collapsable({
-  grouped: true,
+  accordion: true,
   fx: 'slide',
   fxDuration: 300
 });
 ```
 
-Option `collapsableAll`
+## Option `collapsableAll`
 ```javascript
 $('.collapsable-collapsableAll').collapsable({
   collapsableAll: false,
   fx: 'slide',
   fxDuration: 300
 });
+```
+
+
+## Examples of public methods
+
+```javascript
+// collapses all items from set $('.collapsable')
+$('.collapsable').collapsable('expandAll');
+
+// this will also expand all items from set, even though it has been called only on one item
+$('.collapsable').get(0).collapsable('expandAll');
+
+// collapses all items from set $('.collapsable') and from $('.collapsable-2')
+$('.collapsable, .collapsable-2').collapsable('collapseAll');
+
+// destroys collapsable and returns DOM to state prior to initialization
+$('.collapsable').collapsable('destroy');
 ```
