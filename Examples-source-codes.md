@@ -70,3 +70,30 @@ $('.collapsable, .collapsable-2').collapsable('collapseAll');
 // destroys collapsable and returns DOM to state prior to initialization
 $('.collapsable').collapsable('destroy');
 ```
+
+```javascript
+// get the instance of CollapsableItem object
+var item = $('.collapsable').eq(0).data('collapsable');
+
+/**
+ * Expand this item, arguments of function call are
+ * @param event - event passed to handler of triggered events (expand.collapsable, ...)
+ * @param data  - data passed to event, accessible in event.customData
+ * @param force - boolean for expanding item regardless of event.preventDefault call in expand.collapsable handler
+ * @returns Boolean - if the item has or has not been expanded
+ */
+item.expand(event, data, force);
+
+// Collapse the item, analogical to above
+item.collapse(event, data, force)
+
+// instance of Collapsable object, contains array items, where there are all items as CollapsableItem
+var set = item.parent;
+
+// Expands all items of set, data are passed expand.collapsable handler in e.customData
+set.expandAll(data);
+
+// Analogical, but collapses all items
+set.collapseAll(data);
+
+```
